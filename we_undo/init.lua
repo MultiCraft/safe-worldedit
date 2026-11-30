@@ -399,13 +399,13 @@ local function compress_nodedata(nodedata)
 		n = n+1
 		data[n] = minetest.serialize(nodedata.metastrings)
 	end
-	return minetest.compress(table.concat(data))
+	return minetest.compress(table.concat(data), "zstd")
 end
 
 local cnt_names = {"nodeids_cnt", "param1s_cnt", "param2s_cnt", "metaens_cnt"}
 local function decompress_nodedata(ccontent)
 	local result = {}
-	local data = minetest.decompress(ccontent.compressed_data)
+	local data = minetest.decompress(ccontent.compressed_data, "zstd")
 	local p = 1
 	-- get indices
 	for i = 1,#cnt_names do
